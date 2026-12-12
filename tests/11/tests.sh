@@ -73,15 +73,20 @@ drush solr-upload-conf solr
 drush sapi-sl | grep -q enabled
 
 ## Test varnish cache and purge
+# Drupal 11.5+ standard profile sets the front page to /admin/welcome
+# (403 for anonymous) and no longer provides /node, so test a page every
+# Drupal site serves to anonymous users.
+VARNISH_URL="vinyl:6081/user/login"
+
 drush -y cim --source=/var/www/html/varnish --partial
 drush cr
 drush -y config-set system.performance cache.page.max_age 43200
 
-curl -Is -H 'Host: drupal.localhost' vinyl:6081 | grep -q "X-VC-Cache: MISS"
-curl -Is -H 'Host: drupal.localhost' vinyl:6081 | grep -q "X-VC-Cache: HIT"
+curl -Is -H 'Host: drupal.localhost' "${VARNISH_URL}" | grep -q "X-VC-Cache: MISS"
+curl -Is -H 'Host: drupal.localhost' "${VARNISH_URL}" | grep -q "X-VC-Cache: HIT"
 
 drush cc render
 drush pqw
 
-curl -Is -H 'Host: drupal.localhost' vinyl:6081 | grep -q "X-VC-Cache: MISS"
-curl -Is -H 'Host: drupal.localhost' vinyl:6081 | grep -q "X-VC-Cache: HIT"
+curl -Is -H 'Host: drupal.localhost' "${VARNISH_URL}" | grep -q "X-VC-Cache: MISS"
+curl -Is -H 'Host: drupal.localhost' "${VARNISH_URL}" | grep -q "X-VC-Cache: HIT"
