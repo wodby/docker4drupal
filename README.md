@@ -25,10 +25,10 @@ The Drupal stack consists of the following containers:
 | Vanilla Drupal        | 11, 10                  | [wodby/drupal]                            |                    |
 | [PHP]                 | 8.5, 8.4, 8.3, 8.2      | [wodby/drupal-php]                        |                    |
 | Crond                 |                         | [wodby/drupal-php]                        | ✓                  |
-| [MariaDB]             | 12.3, 11.8, 11.4, 10.11, 10.6 | [wodby/mariadb]                           | ✓                  |
-| [PostgreSQL]          | 18, 17, 16, 15, 14      | [wodby/postgres]                          |                    |
-| [Valkey]              | 9.1, 9.0, 8.1, 8.0, 7   | [wodby/valkey]                            |                    |
-| [Redis]               | 8.6, 8.4, 8.2, 7.4      | [wodby/redis]                             |                    |
+| [MariaDB]             | 12.3, 11.8, 11.4, 10.11       | [wodby/mariadb]                           | ✓                  |
+| [PostgreSQL]          | 19, 18, 17, 16, 15, 14  | [wodby/postgres]                          |                    |
+| [Valkey]              | 9.2, 9.1, 9.0, 8.1, 8.0, 7 | [wodby/valkey]                            |                    |
+| [Redis]               | 8.12, 8.10, 8.8, 8.6, 8.4, 8.2, 7.4 | [wodby/redis]                             |                    |
 | [Memcached]           | 1.6                     | [wodby/memcached]                         |                    |
 | Vinyl ([Varnish])     | 9.1, 6.0                | [wodby/vinyl]                             |                    |
 | [Node.js]             | 26, 24, 22              | [wodby/node]                              |                    |
